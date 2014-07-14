@@ -1,5 +1,5 @@
     {
-        "name": "job_title", // taken from job_descriptor
+        "job_name": "job_title", // taken from job_descriptor
         "environments": ["anaderi/ocean"],
         "owner": "anaderi",
         "app": "my_app_container",
@@ -11,9 +11,11 @@
         "cmd_stdout": "", //
         "cmd_stderr": "", //
         "hw_config": {
+            "IP": "192.168.1.1",
             "cpus": 1,
             "RAM": 512000,
             // ...
         },
+        "progress": 50, // percent of completion
         "output_folder": "/" // where ouput of job is stored
     }
