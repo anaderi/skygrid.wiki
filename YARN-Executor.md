@@ -4,4 +4,4 @@ YARN implementation of [Executor](https://github.com/anaderi/openlab_ship_proto/
   * Worker Node (Wooster)
 
 Sam is an ApplicationMaster, which asks a ResourceScheduler from time to time about a cluster capabilities (or, if it is impossible, has a cache of pre-allocated nodes). If a cluster is not busy enough, Sam asks [MetaScheduler](https://github.com/anaderi/openlab_ship_proto/wiki/architecture-overview) for a new tasks.
-After Sam receives a new task, it starts another ApplicationMaster, Jeeves, and passes him a JobDescription he got from [MetaScheduler](https://github.com/anaderi/openlab_ship_proto/wiki/architecture-overview).
+After Sam receives a new task, it starts another ApplicationMaster, Jeeves, and passes him a JobDescription he got from [MetaScheduler](https://github.com/anaderi/openlab_ship_proto/wiki/architecture-overview). He returns a Jeeves AppID back (another approach when MetaScheduler sends some TaskID to Sam, and Sam has a mapping for that TaskID to Jeeve's AppID).
