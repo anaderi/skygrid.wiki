@@ -44,6 +44,5 @@ This flow has the following advantages:
   * MetaScheduler has no knowledge about each executor's computational load. If executor asks for a job, it'll get it. If not, MetaScheduler does not care.
   * Executor may have a bunch of implementations (YARN, EC2, Cocaine).
 
-IPython
-~~~~~~~
+### IPython
 Is to be investigated how IPython Cluster can communicate with this architecture. I hope that it will work on the top of [JobDescriptor](https://github.com/anaderi/openlab_ship_proto/wiki/Job-descriptor) protocol.
