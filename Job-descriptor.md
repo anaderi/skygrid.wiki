@@ -3,6 +3,7 @@
     	"environments": ["anaderi/ocean"],
     	"owner": "anaderi",
     	"app": "my_app_container",
+    	"email": "andrey@none.com",
     	"workdir": "/opt/ship/build",
     	"cmd": "/opt/ship/python/muonShieldOptimization/g4ex.py",
     	"args": {
