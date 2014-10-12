@@ -12,11 +12,11 @@
     			["nEvents", "SCALE", 1000], // how large is the whole job
     			["ecut", "SET", [1, 10, 100]], // the whole number of events should be split equally among differnt values of SET, RANGE params
     			["rcut", "RANGE", [1, 100]], // the whole number of events should be split equally among differnt values of SET, RANGE params
-    			["runNumber", "RANDOM_SEED"], // random seed argument, that should be different for each sub task
+    			["runNumber", "RANDOM_SEED"] // random seed argument, that should be different for each sub task
     		]
     	},
     	"num_containers": 10, // recommendation for number of parallel workers
     	"min_memoryMB": 512,
     	"max_memoryMB": 1024,
-    	"cpu_per_container": 1,
+    	"cpu_per_container": 1
     }
