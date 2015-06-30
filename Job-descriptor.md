@@ -1,22 +1,24 @@
-    {
-    	"name": null, // generates automatically if not given from user/env/script fields
-    	"environments": ["anaderi/ocean"],
-    	"owner": "anaderi",
-    	"app": "my_app_container",
-    	"email": "andrey@none.com",
-    	"workdir": "/opt/ship/build",
-    	"cmd": "/opt/ship/python/muonShieldOptimization/g4ex.py",
-    	"args": {
-    		"default": ["--runNumber=1", "--nEvents=123", "--ecut=1"],
-    		"scaleArg": [ 	// arguments used by job scheduler for job splitting/parallelization
-    			["nEvents", "SCALE", 1000], // how large is the whole job
-    			["ecut", "SET", [1, 10, 100]], // the whole number of events should be split equally among differnt values of SET, RANGE params
-    			["rcut", "RANGE", [1, 100]], // the whole number of events should be split equally among differnt values of SET, RANGE params
-    			["runNumber", "RANDOM_SEED"] // random seed argument, that should be different for each sub task
-    		]
-    	},
-    	"num_containers": 10, // recommendation for number of parallel workers
-    	"min_memoryMB": 512,
-    	"max_memoryMB": 1024,
-    	"cpu_per_container": 1
-    }
+```json
+{
+    "name" : "SHIP-MC.bck",
+    "env_container" : {
+        "workdir" : "/opt/ship/FairShip/build",
+        "name" : "anaderi/fairroot:latest",
+        "needed_containers" : [
+            {
+                "name" : "anaderi/ship-dev:0.1.8",
+                "volumes" : [
+                    "/opt/ship"
+                ]
+            }
+        ]
+    },
+    "output_uri" : "dcache:/tmp/test_output/$JOB_ID",
+    "cmd" : "cd /opt/ship/FairShip/build; . ./config.sh; cp -r gconfig geometry python ..; export PYTHONPATH+=:/opt/ship/FairShip/build/python; python muonShieldOptimization/g4Ex_gap.py --ecut 10 --num-events 1000 --output /output",
+    "args" : {
+    },
+    "cpu_per_container" : 1,
+    "max_memoryMB" : 1024,
+    "min_memoryMB" : 512
+}
+```
